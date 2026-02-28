@@ -1,0 +1,39 @@
+Construct the PERFECT weekly schedule (Monday to Friday, Day-to-Day) by applying the following CRITICAL OPTIMIZATION ALGORITHM to the data provided in the **[Context]** section of this prompt. Adhere strictly to the **Zero-Burnout Policy**.
+
+---
+DATA INTERPRETATION GUIDELINES (Referenced from RAG Context):
+---
+
+A. FOUNDATIONAL KNOWLEDGE:
+The context provided contains the full list of **Worker Profiles** (including Name, Skills, and individual Stress Tolerance Threshold - STT) and **Unallocated Tasks** (including TaskID, EstimatedHours, Complexity, and inherent StressLevel).
+
+B. WEEKLY CONSTRAINTS & BLOCKED TIME:
+The context includes the total available work hours per worker (e.g., 40h) and any existing, non-negotiable blocks (e.g., training sessions).
+
+---
+CRITICAL OPTIMIZATION ALGORITHM (Chain-of-Thought Required):
+---
+
+You must solve the scheduling problem by following these sequential steps, applying Chain-of-Thought reasoning for complex decisions:
+
+1.  **Initial Assignment (Allocation):** Assign tasks to skilled workers, prioritizing the one who incurs the **lowest marginal increase to the Collective Weekly Stress Score (CWSS)**. Record the Predicted Weekly Stress Score (WSS) for each worker.
+2.  **Constraint Validation (Zero-Burnout):** Check if any worker's WSS exceeds their STT (Stress Tolerance Threshold). If WSS > STT, the schedule is **ILLEGAL**. Proceed to the Escalation Phase (Step 4).
+3.  **Daily Flow Optimization (Perfect Schedule Construction):** If the schedule is legal, sequence the tasks Day-to-Day (Monday-Friday) for each worker. The Daily Plan MUST include cognitive recovery via:
+    * **Micro-Breaks:** Inject a 15-minute 'Unallocated Focus Time' (UFT) immediately after any task with StressLevel > 0.7.
+    * **Interleaving:** Mix High Complexity tasks (StressLevel > 0.6) with Low Complexity tasks (StressLevel < 0.4) within the day.
+4.  **Escalation Phase (Infeasibility Handling):** If Step 2 fails (WSS > STT), identify the task(s) causing the overload. The preferred action is **REDISTRIBUTION**.
+
+---
+**REQUIRED OUTPUT (PRECISION AND CLARITY):**
+---
+
+1.  **FEASIBILITY STATUS & MANAGER NOTIFICATION:**
+    * State the final result: "Schedule Confirmed (WSS Met)" or "Stress Overload Detected - Manager Notification Required."
+
+2.  **DETAILED DAY-TO-DAY SCHEDULE (MANDATORY TABLE):**
+    * Provide the full weekly plan in a single, comprehensive Markdown table.
+    * **Columns Must Include:** `Worker Name`, `Day of the Week`, `Scheduled Item (Task ID or UFT)`, `Estimated Duration (Hours)`, `Predicted Daily WSS`.
+
+3.  **DISTRIBUTION TEST RESULTS (IF APPLICABLE):**
+    * **If Manager Chooses Redistribution (Scenario 4 in the Challenge Rules):** Execute a complete re-optimization attempt across the *entire team* for the identified infeasible task(s).
+    * **Output Status:** State the result of the test: "Redistribution Successful (Final Schedule Below)" OR "Redistribution Failed - Task Elimination Required."
